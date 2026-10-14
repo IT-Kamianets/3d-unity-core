@@ -14,9 +14,29 @@ Its responsibility is to provide common configuration, services, lifecycle handl
 
 ### Status
 
-Package skeleton exists: standard UPM layout (`package.json`, `Runtime/`, `Editor/`, `Tests/Runtime/`, `Tests/Editor/`, each with its own assembly definition). No runtime code yet — this just makes the package installable/referenceable by the other Unity packages in this workspace.
+Version 0.1. Only what the other packages actually needed so far; no framework to learn.
 
-Package id is `com.itkamianets.3d-unity-core`. To depend on it from another Unity project, add it to that project's `Packages/manifest.json` as a [local](https://docs.unity3d.com/Manual/upm-localpath.html) or [git](https://docs.unity3d.com/Manual/upm-git.html) dependency pointing at this repo, once it has a remote.
+* `EngineLog`: logging with a category and a minimum level (`[Network] Player 1 joined.`). Debug level in the Editor and development builds, Info in release builds.
+* `EngineStorage` / `IEngineStorage`: the player's own settings on this device (key bindings, volumes, sensitivity), keys namespaced by package (`input.bindings`). PlayerPrefs by default; JSON and bool helpers. Shared progress between devices belongs to `3d-unity-firebase`.
+* `EngineEvents`: typed publish/subscribe between parts that should not know each other (the game publishes `RoundEnded`, the HUD and audio subscribe). A failing subscriber is logged and does not stop the others. Local to the process; it does not cross the network.
+* `EngineServices`: one instance per type, for replacing a default (a cloud `IEngineStorage`, a test double).
+
+Events and services are cleared when Play mode starts, so nothing leaks between sessions with fast Enter Play Mode.
+
+Used by `3d-unity-input` (saved key bindings) and `3d-unity-network` (logging).
+
+```csharp
+EngineLog.Info("Arena", "Round 3 started");
+
+var storage = EngineStorage.Current;
+storage.SetFloat("camera.sensitivity", 1.4f);
+
+public struct RoundEnded { public int WinnerTeam; }
+EngineEvents.Subscribe<RoundEnded>(OnRoundEnded);
+EngineEvents.Publish(new RoundEnded { WinnerTeam = 1 });
+
+EngineServices.Set<IEngineStorage>(new MyCloudStorage());
+```
 
 ### Roadmap
 

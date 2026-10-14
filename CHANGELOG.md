@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial Unity package structure (`Runtime`, `Editor`, `Tests` assemblies).
+- `EngineLog` (categories, minimum level), `EngineStorage` / `IEngineStorage` (PlayerPrefs default), `EngineEvents` (typed pub/sub), `EngineServices` (replaceable services).
