@@ -19,7 +19,16 @@ namespace ITKamianets.Engine.Core
     public static class EngineLog
     {
         /// <summary>Messages below this level are dropped. Debug in the Editor and development builds, Info otherwise.</summary>
-        public static LogLevel MinimumLevel { get; set; } = Application.isEditor || UnityEngine.Debug.isDebugBuild ? LogLevel.Debug : LogLevel.Info;
+        public static LogLevel MinimumLevel { get; set; } = DefaultLevel;
+
+        private static LogLevel DefaultLevel => Application.isEditor || UnityEngine.Debug.isDebugBuild ? LogLevel.Debug : LogLevel.Info;
+
+        // With Enter Play Mode Options (no domain reload) statics survive between play sessions: start each one at the default.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetLevel()
+        {
+            MinimumLevel = DefaultLevel;
+        }
 
         public static void Debug(string category, string message, Object context = null)
         {

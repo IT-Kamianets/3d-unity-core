@@ -23,7 +23,7 @@ Version 0.1. Only what the other packages actually needed so far; no framework t
 
 Events and services are cleared when Play mode starts, so nothing leaks between sessions with fast Enter Play Mode.
 
-Used by `3d-unity-input` (saved key bindings) and `3d-unity-network` (logging).
+Used by `3d-unity-input` (saved key bindings) and `3d-unity-net` (logging).
 
 ```csharp
 EngineLog.Info("Arena", "Round 3 started");

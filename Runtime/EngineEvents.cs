@@ -21,11 +21,14 @@ namespace ITKamianets.Engine.Core
     public static class EngineEvents
     {
         private static readonly Dictionary<Type, Delegate> Handlers = new Dictionary<Type, Delegate>();
+        // Each type's subscribers as an array, made once per change instead of once per publish.
+        private static readonly Dictionary<Type, Delegate[]> Lists = new Dictionary<Type, Delegate[]>();
 
         public static void Subscribe<T>(Action<T> handler)
         {
             Handlers.TryGetValue(typeof(T), out var existing);
             Handlers[typeof(T)] = Delegate.Combine(existing, handler);
+            Lists.Remove(typeof(T));
         }
 
         public static void Unsubscribe<T>(Action<T> handler)
@@ -36,6 +39,7 @@ namespace ITKamianets.Engine.Core
             }
 
             var remaining = Delegate.Remove(existing, handler);
+            Lists.Remove(typeof(T));
             if (remaining == null)
             {
                 Handlers.Remove(typeof(T));
@@ -57,7 +61,14 @@ namespace ITKamianets.Engine.Core
                 return;
             }
 
-            foreach (var handler in handlers.GetInvocationList())
+            if (!Lists.TryGetValue(typeof(T), out var list))
+            {
+                list = handlers.GetInvocationList();
+                Lists[typeof(T)] = list;
+            }
+
+            // The array is not changed by a subscribe inside a handler (that makes a new one), so this loop is safe.
+            foreach (var handler in list)
             {
                 try
                 {
@@ -74,6 +85,7 @@ namespace ITKamianets.Engine.Core
         private static void Reset()
         {
             Handlers.Clear();
+            Lists.Clear();
         }
     }
 }
