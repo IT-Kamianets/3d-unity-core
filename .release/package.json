@@ -4,7 +4,7 @@
   "description": "Release toolchain of this Unity package. Lives in a hidden folder because Unity reads the package.json at the repository root as the package manifest, and node_modules must never end up in the package.",
   "type": "module",
   "scripts": {
-    "changeset": "node node_modules/@changesets/cli/bin.js",
+    "changeset": "cd .. && node .release/node_modules/@changesets/cli/bin.js",
     "check": "node check-package.mjs",
     "release": "node release.mjs",
     "release:dry-run": "node release.mjs --dry-run"
