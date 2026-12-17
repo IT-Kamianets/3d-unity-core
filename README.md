@@ -4,6 +4,26 @@
 
 It contains shared runtime infrastructure that other Unity engine packages depend on. It should remain product-independent and contain no VRoom-, racing-, or game-specific functionality.
 
+### Install
+
+In Unity open Window > Package Manager > + > Add package from git URL and enter the URL with the version tag:
+
+```text
+https://github.com/IT-Kamianets/3d-unity-core.git#v<version>
+```
+
+or add it to `Packages/manifest.json` of the game (pin a tag, never a branch):
+
+```json
+{
+  "dependencies": {
+    "com.itkamianets.3d-unity-core": "https://github.com/IT-Kamianets/3d-unity-core.git#v0.2.0"
+  }
+}
+```
+
+The versions are the tags `v0.2.0`, `v0.3.0` and so on, listed on the [releases page](https://github.com/IT-Kamianets/3d-unity-core/releases) with their changelog. Unity needs 6000.6 or newer.
+
 ### Logic
 
 This package acts as the common base for:
