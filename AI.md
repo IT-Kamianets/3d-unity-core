@@ -3,7 +3,7 @@
 `com.itkamianets.3d-unity-core` is the foundation Unity package of the IT-Kamianets 3D Engine. Other engine
 packages (`3d-unity-input`, `3d-unity-net`, ...) and games depend on it. It is product-independent: no game,
 VRoom or racing code. Namespace `ITKamianets.Engine.Core`, assembly `ITKamianets.Engine.Core` (Runtime),
-`ITKamianets.Engine.Core.Editor` (Editor, empty so far). Unity 6000.7. Version in `package.json`.
+`ITKamianets.Engine.Core.Editor` (Editor, empty so far). Unity 6000.6. Version in `package.json`.
 
 ## Public API by file
 
@@ -46,7 +46,7 @@ VRoom or racing code. Namespace `ITKamianets.Engine.Core`, assembly `ITKamianets
 
 CI does not run Unity (no license): C# is not compiled and `Tests/` do not run there. CI checks the changeset,
 `package.json`, the `.meta` pairs and the release step. Compile and run the Test Runner (EditMode and PlayMode)
-in Unity 6000.7 before opening a pull request and say so in it.
+in Unity 6000.6 before opening a pull request and say so in it.
 
 ## Releasing
 
